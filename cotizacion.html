@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Cotización - Creaciones, Detalles y Souvenirs Jany</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff9fc;
+            color: #4a1a3c;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ENCABEZADO */
+        .cabecera {
+            background-color: #fcdde6;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .menu a {
+            color: #8b2a5c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .menu a:hover {
+            color: #ff69b4;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .contenedor-principal {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        /* 👈 PC - COMPUTADORA */
+        .lado-imagen {
+            flex: 1;
+            min-width: 280px;
+            margin-top: 154px;
+        }
+
+        .lado-imagen img {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 15px;
+            user-select: none;
+        }
+
+        .lado-formulario {
+            flex: 1;
+            min-width: 300px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(139, 42, 92, 0.12);
+        }
+
+        h1 {
+            color: #8b2a5c;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* FORMULARIO */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        label {
+            color: #6b234b;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e8a9c3;
+            border-radius: 8px;
+            background-color: #fff9fc;
+            color: #4a1a3c;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 4px rgba(255, 105, 180, 0.35);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff69b4;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e754a0;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* MENSAJE DE ENVÍO */
+        #mensaje {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* CONDICIONES DE VENTA */
+        .condiciones {
+            max-width: 900px;
+            margin: 30px auto 60px;
+            padding: 22px;
+            text-align: center;
+            background-color: #fcdde6;
+            border: 1px solid #e8a9c3;
+            border-radius: 12px;
+        }
+
+        .condiciones h2 {
+            color: #8b2a5c;
+            margin-top: 0;
+        }
+
+        .condiciones p {
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        /* PIE DE PÁGINA */
+        .pie {
+            background-color: #8b2a5c;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .derechos {
+            text-align: left;
+        }
+
+        .informacion-pie {
+            text-align: right;
+        }
+
+        /* 👈 TABLET - TABLETA */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .contenedor-principal {
+                gap: 30px;
+            }
+
+            .lado-imagen {
+                margin-top: 125px;
+            }
+
+            .lado-formulario {
+                padding: 25px;
+            }
+        }
+
+        /* 👈 CELULAR - TELÉFONO */
+        @media (max-width: 768px) {
+            .cabecera {
+                justify-content: center;
+                padding: 15px;
+            }
+
+            .menu {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .contenedor-principal {
+                flex-direction: column;
+                align-items: center;
+                margin: 30px auto;
+                gap: 25px;
+            }
+
+            .lado-imagen {
+                width: 100%;
+                min-width: 0;
+                margin-top: 0;
+            }
+
+            .lado-imagen img {
+                margin: auto;
+            }
+
+            .lado-formulario {
+                width: 100%;
+                min-width: 0;
+                padding: 22px;
+            }
+
+            .condiciones {
+                margin: 25px 15px;
+            }
+
+            .pie {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .derechos,
+            .informacion-pie {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="cabecera">
+        <div class="logo">
+            <img src="img/logo.png"
+                 alt="Logo de Creaciones, Detalles y Souvenirs Jany"
+                 draggable="false">
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="historia.html">Historia</a>
+            <a href="cotizacion.html">Cotización</a>
+            <a href="plantillas.html">Plantillas</a>
+            <a href="contactenos.html">Contáctenos</a>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <section class="contenedor-principal">
+
+            <!-- IMAGEN -->
+            <div class="lado-imagen">
+                <img src="img/janny23.png"
+                     alt="Imagen de presentación de Creaciones Jany"
+                     draggable="false">
+            </div>
+
+            <!-- FORMULARIO DE COTIZACIÓN -->
+            <div class="lado-formulario">
+                <h1>Solicitar Cotización</h1>
+
+                <form id="formularioCotizacion"
+                      action="https://formspree.io/f/myewvone"
+                      method="POST">
+
+                    <label for="nombre">Tu nombre completo:</label>
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           placeholder="Escribe tu nombre completo"
+                           autocomplete="name"
+                           required>
+
+                    <label for="telefono">Número de teléfono:</label>
+                    <input type="tel"
+                           id="telefono"
+                           name="telefono"
+                           placeholder="Escribe tu número de teléfono"
+                           autocomplete="tel"
+                           required>
+
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Escribe tu correo electrónico"
+                           autocomplete="email"
+                           required>
+
+                    <label for="direccion">
+                        Dirección donde se realizará el evento:
+                    </label>
+                    <input type="text"
+                           id="direccion"
+                           name="direccion"
+                           placeholder="Escribe la dirección del evento"
+                           autocomplete="street-address"
+                           required>
+
+                    <label for="fecha">Día y fecha del evento:</label>
+                    <input type="date"
+                           id="fecha"
+                           name="fecha"
+                           required>
+
+                    <label for="evento">Tipo de evento:</label>
+                    <select id="evento" name="tipo_evento" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Boda">Boda</option>
+                        <option value="XV Años">XV Años</option>
+                        <option value="Bautizo">Bautizo</option>
+                        <option value="Cumpleaños">Cumpleaños</option>
+                        <option value="Otro evento">Otro evento</option>
+                    </select>
+
+                    <label for="detalles">
+                        Cuéntanos lo que necesitas:
+                    </label>
+                    <textarea id="detalles"
+                              name="detalles"
+                              placeholder="Cuéntanos lo que necesitas"
+                              rows="5"
+                              required></textarea>
+
+                    <input type="hidden"
+                           name="_subject"
+                           value="Nueva solicitud de cotización - Creaciones Jany">
+
+                    <button type="submit" id="botonEnviar">
+                        Enviar Solicitud
+                    </button>
+
+                    <p id="mensaje" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- CONDICIONES DE VENTA -->
+        <section class="condiciones">
+            <h2>Condiciones de Venta</h2>
+            <p>
+                Ventas al interior de la República Mexicana.
+                No incluye flete.
+            </p>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <div class="derechos">
+            © Derechos de autor
+        </div>
+
+        <div class="informacion-pie">
+            2026 Creaciones, Detalles y Souvenirs Jany
+            — Hecho con amor
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Seleccionar los elementos del formulario
+        const formulario = document.getElementById("formularioCotizacion");
+        const campoFecha = document.getElementById("fecha");
+        const campoTelefono = document.getElementById("telefono");
+        const botonEnviar = document.getElementById("botonEnviar");
+
+        // Obtener la fecha actual
+        const hoy = new Date();
+        const anio = hoy.getFullYear();
+        const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+        const dia = String(hoy.getDate()).padStart(2, "0");
+        const fechaActual = `${anio}-${mes}-${dia}`;
+
+        // Evitar seleccionar fechas anteriores al día actual
+        campoFecha.min = fechaActual;
+
+        // Validar el formulario antes de enviarlo
+        formulario.addEventListener("submit", function(evento) {
+            const numeroTelefono = campoTelefono.value.replace(/\D/g, "");
+
+            // Comprobar que el teléfono tenga al menos 7 dígitos
+            if (numeroTelefono.length < 7) {
+                evento.preventDefault();
+                alert("Por favor, escribe un número de teléfono válido.");
+                campoTelefono.focus();
+                return;
+            }
+
+            // Desactivar el botón para evitar envíos repetidos
+            botonEnviar.disabled = true;
+            botonEnviar.textContent = "Enviando solicitud...";
+        });
+    </script>
+
+</body>
+</html>
+
